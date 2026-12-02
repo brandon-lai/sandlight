@@ -221,7 +221,7 @@ The radii are concentric: a 10px control inside the toolbar's 4px padding gives 
 
 **The pour is the one authored moment.** UI motion stays out of its way:
 - **Press:** scale 0.96 over 150ms `ease-out`, under `motion-safe` only and never when disabled.
-- **Caption swap:** opacity over 300ms, entered with CSS `@starting-style`, so it stays visible without scripts.
+- **Caption swap:** opacity over 300ms when the shape changes, as a one-shot Web Animation. The caption present at first paint doesn't fade. A CSS entrance (`@starting-style` or `@keyframes`) replays whenever the text is shown again, and a full-page capture caught it at a fifth of its contrast, so text never waits on a fade to be legible.
 - **Canvas and still reveal:** opacity over 900ms. This is deliberately slower than UI motion, because it is the light coming up on the stage. It is opacity only, so it holds under reduced motion.
 - **Pause and Resume:** the icons cross-fade, with scale and blur under `motion-safe`. The labels are stacked in one cell so the button never changes width.
 
@@ -274,5 +274,5 @@ Every control has rest, hover (only on hover-capable devices), instant focus-vis
 
 **Known lint notes**
 - sloplint gate 20 ("no Hallmark stamp") is Hallmark's own bookkeeping and does not apply to this build.
-- Any gate 62 finding on Base UI's `[data-starting-style]` selectors is a false positive: those attributes exist only while animating, and the caption swap uses CSS `@starting-style` instead.
+- Any gate 62 finding on Base UI's `[data-starting-style]` selectors is a false positive: those attributes exist only while animating, and no text on the page starts hidden.
 - Gate 34 ("no overflow-x: clip on html and body") fires on `404.html` linted alone, because the rule lives in the linked `src/index.css`. The rendered 404 computes `overflow-x: clip` on both.

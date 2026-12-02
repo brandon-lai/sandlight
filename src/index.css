@@ -180,10 +180,4 @@
   .reveal {
     transition: opacity var(--dur-reveal) var(--curve-swap);
   }
-  .swap-in {
-    transition: opacity var(--dur-swap) var(--curve-swap);
-    @starting-style {
-      opacity: 0;
-    }
-  }
 }

@@ -4,6 +4,7 @@ import { Stage } from "@/components/Stage"
 import type { Phase } from "@/engine/engine"
 import { SHAPES, type ShapeId } from "@/engine/shapes"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
+import { useSwapIn } from "@/hooks/use-swap-in"
 
 const NO_WEBGL = "This browser can’t draw the pour, so you’re seeing the settled shape."
 
@@ -15,6 +16,8 @@ export default function App() {
   const [phase, setPhase] = useState<{ phase: Phase; shape: ShapeId } | null>(null)
   const [failed, setFailed] = useState(false)
   const groundRef = useRef<HTMLDivElement>(null)
+  const captionRef = useSwapIn<HTMLParagraphElement>(shape)
+  const phoneCaptionRef = useSwapIn<HTMLParagraphElement>(shape)
 
   const current = SHAPES[shape]
   const settled = phase?.shape === shape && phase.phase === "settled"
@@ -34,7 +37,7 @@ export default function App() {
     <div className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-background">
       <header className="absolute top-0 left-0 z-10 flex flex-col items-start gap-2 ps-[max(1.25rem,env(safe-area-inset-left))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:ps-8 sm:pt-8">
         <h1 className="wordmark">Sandlight</h1>
-        <p key={shape} className="caption swap-in max-w-[26ch] max-md:hidden xl:max-w-[34ch]">
+        <p ref={captionRef} className="caption max-w-[26ch] max-md:hidden xl:max-w-[34ch]">
           {current.caption}
         </p>
         {failed && <p className="caption max-w-[26ch] max-md:hidden xl:max-w-[34ch]">{NO_WEBGL}</p>}
@@ -58,7 +61,7 @@ export default function App() {
           ref={groundRef}
           className="relative z-10 flex flex-col items-center gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-8"
         >
-          <p key={shape} className="caption swap-in text-center md:hidden">
+          <p ref={phoneCaptionRef} className="caption text-center md:hidden">
             {current.caption}
           </p>
           {failed && <p className="caption text-center md:hidden">{NO_WEBGL}</p>}
