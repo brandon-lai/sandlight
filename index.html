@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sandlight: sand poured through a spotlight</title>
+    <meta
+      name="description"
+      content="A stream of sand pours through a spotlight and settles, grain by grain, into a Christmas tree with gold garlands and warm lights. Choose another shape and pour again."
+    />
+    <meta name="theme-color" content="#090807" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://sandlight.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sandlight" />
+    <meta property="og:url" content="https://sandlight.vercel.app/" />
+    <meta property="og:title" content="Sandlight" />
+    <meta
+      property="og:description"
+      content="Sand pours through a spotlight and settles into a Christmas tree, with gold garlands and warm lights."
+    />
+    <meta property="og:image" content="https://sandlight.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A Christmas tree made of green sand under a warm spotlight on a black stage, with gold garlands and small warm lights."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sandlight" />
+    <meta
+      name="twitter:description"
+      content="Sand pours through a spotlight and settles into a Christmas tree, with gold garlands and warm lights."
+    />
+    <meta name="twitter:image" content="https://sandlight.vercel.app/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="A Christmas tree made of green sand under a warm spotlight on a black stage, with gold garlands and small warm lights."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div class="relative h-dvh w-full overflow-hidden bg-background">
+        <img
+          src="/stills/tree.webp"
+          alt="A Christmas tree made of green sand under a warm spotlight, with gold garlands and small warm lights."
+          width="1200"
+          height="1000"
+          class="absolute bottom-0 left-1/2 h-[min(100dvh,190vw)] w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent,black_20%)]"
+        />
+        <header class="absolute top-0 left-0 flex flex-col items-start gap-2 ps-5 pt-5 sm:ps-8 sm:pt-8">
+          <h1 class="wordmark">Sandlight</h1>
+          <p class="caption">Sand settled into a Christmas tree. Turn on JavaScript to watch it pour.</p>
+        </header>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

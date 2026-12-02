@@ -1,0 +1,78 @@
+import { useRef, useState } from "react"
+import { Controls } from "@/components/Controls"
+import { Stage } from "@/components/Stage"
+import type { Phase } from "@/engine/engine"
+import { SHAPES, type ShapeId } from "@/engine/shapes"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
+
+const NO_WEBGL = "This browser can’t draw the pour, so you’re seeing the settled shape."
+
+export default function App() {
+  const reduced = useReducedMotion()
+  const [shape, setShape] = useState<ShapeId>("tree")
+  const [nonce, setNonce] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [phase, setPhase] = useState<{ phase: Phase; shape: ShapeId } | null>(null)
+  const [failed, setFailed] = useState(false)
+  const groundRef = useRef<HTMLDivElement>(null)
+
+  const current = SHAPES[shape]
+  const settled = phase?.shape === shape && phase.phase === "settled"
+  const status = failed ? "" : paused ? "Paused." : settled ? `The ${current.noun} has settled.` : `Pouring the ${current.noun}.`
+  const playback = !failed && !reduced
+
+  const choose = (next: ShapeId) => {
+    setPaused(false)
+    setShape(next)
+  }
+  const pourAgain = () => {
+    setPaused(false)
+    setNonce((n) => n + 1)
+  }
+
+  return (
+    <div className="relative h-dvh w-full overflow-hidden bg-background">
+      <header className="absolute top-0 left-0 z-10 flex flex-col items-start gap-2 ps-[max(1.25rem,env(safe-area-inset-left))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:ps-8 sm:pt-8">
+        <h1 className="wordmark">Sandlight</h1>
+        <p key={shape} className="caption swap-in max-w-[26ch] max-md:hidden xl:max-w-[34ch]">
+          {current.caption}
+        </p>
+        {failed && <p className="caption max-w-[26ch] max-md:hidden xl:max-w-[34ch]">{NO_WEBGL}</p>}
+      </header>
+
+      <main>
+        <Stage
+          shape={shape}
+          nonce={nonce}
+          paused={paused}
+          reduced={reduced}
+          failed={failed}
+          groundRef={groundRef}
+          onPhase={(p, s) => setPhase({ phase: p, shape: s })}
+          onFail={() => setFailed(true)}
+        />
+        <div
+          ref={groundRef}
+          className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-8"
+        >
+          <p key={shape} className="caption swap-in text-center md:hidden">
+            {current.caption}
+          </p>
+          {failed && <p className="caption text-center md:hidden">{NO_WEBGL}</p>}
+          <Controls
+            shape={shape}
+            onShape={choose}
+            playback={playback}
+            onPourAgain={pourAgain}
+            paused={paused}
+            canPause={paused || !settled}
+            onPause={() => setPaused((p) => !p)}
+          />
+        </div>
+        <p role="status" className="sr-only">
+          {status}
+        </p>
+      </main>
+    </div>
+  )
+}
