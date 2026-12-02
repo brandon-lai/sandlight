@@ -31,7 +31,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-background">
+    <div className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-background">
       <header className="absolute top-0 left-0 z-10 flex flex-col items-start gap-2 ps-[max(1.25rem,env(safe-area-inset-left))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:ps-8 sm:pt-8">
         <h1 className="wordmark">Sandlight</h1>
         <p key={shape} className="caption swap-in max-w-[26ch] max-md:hidden xl:max-w-[34ch]">
@@ -40,7 +40,7 @@ export default function App() {
         {failed && <p className="caption max-w-[26ch] max-md:hidden xl:max-w-[34ch]">{NO_WEBGL}</p>}
       </header>
 
-      <main>
+      <main className="flex grow flex-col">
         <Stage
           shape={shape}
           nonce={nonce}
@@ -51,9 +51,12 @@ export default function App() {
           onPhase={(p, s) => setPhase({ phase: p, shape: s })}
           onFail={() => setFailed(true)}
         />
+        {/* The shape’s least room: 128px up to the floor, plus the 28px floor gap.
+            A screen too short for this and the controls scrolls instead of drawing the shape under them. */}
+        <div className="min-h-39 grow" />
         <div
           ref={groundRef}
-          className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-8"
+          className="relative z-10 flex flex-col items-center gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-8"
         >
           <p key={shape} className="caption swap-in text-center md:hidden">
             {current.caption}

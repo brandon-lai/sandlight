@@ -58,7 +58,7 @@ export function Stage({ shape, nonce, paused, reduced, failed, groundRef, onPhas
       const groundTop = groundRef.current ? groundRef.current.getBoundingClientRect().top - box.top : box.height
       const width = Math.round(box.width)
       const height = Math.round(box.height)
-      const floor = Math.round(Math.min(height - 8, Math.max(height * 0.45, groundTop - FLOOR_GAP)))
+      const floor = Math.round(Math.min(height - 8, groundTop - FLOOR_GAP))
       setFrame((f) => (f.width === width && f.height === height && f.floor === floor ? f : { width, height, floor }))
     }
     measure()

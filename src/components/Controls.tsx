@@ -30,7 +30,7 @@ export function Controls({ shape, onShape, playback, onPourAgain, paused, canPau
           const next = value[0] as ShapeId | undefined
           if (next && next !== shape) onShape(next)
         }}
-        className="max-sm:col-span-2 max-sm:grid max-sm:grid-cols-4"
+        className="max-sm:col-span-2 max-sm:grid max-sm:grid-cols-[repeat(4,minmax(max-content,1fr))]"
       >
         {SHAPE_ORDER.map((id) => (
           <ToolbarButton key={id} render={<Toggle value={id} />} className="max-sm:px-1">

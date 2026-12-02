@@ -43,18 +43,21 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div class="relative h-dvh w-full overflow-hidden bg-background">
-        <img
-          src="/stills/tree.webp"
-          alt="A Christmas tree made of green sand under a warm spotlight, with gold garlands and small warm lights."
-          width="1200"
-          height="1000"
-          class="absolute bottom-0 left-1/2 h-[min(100dvh,190vw)] w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent,black_20%)]"
-        />
-        <header class="absolute top-0 left-0 flex flex-col items-start gap-2 ps-5 pt-5 sm:ps-8 sm:pt-8">
+      <div class="relative flex min-h-dvh w-full flex-col overflow-hidden bg-background">
+        <header class="absolute top-0 left-0 z-10 flex flex-col items-start gap-2 ps-5 pt-5 sm:ps-8 sm:pt-8">
           <h1 class="wordmark">Sandlight</h1>
-          <p class="caption">Sand settled into a Christmas tree. Turn on JavaScript to watch it pour.</p>
+          <p class="caption max-w-[26ch] max-md:hidden xl:max-w-[34ch]">Sand settled into a Christmas tree. Turn on JavaScript to watch it pour.</p>
         </header>
+        <div class="relative min-h-36 grow">
+          <img
+            src="/stills/tree.webp"
+            alt="A Christmas tree made of green sand under a warm spotlight, with gold garlands and small warm lights."
+            width="1200"
+            height="1000"
+            class="absolute bottom-0 left-1/2 h-full max-h-[190vw] w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent,black_20%)]"
+          />
+        </div>
+        <p class="caption self-center px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] text-center md:hidden">Sand settled into a Christmas tree. Turn on JavaScript to watch it pour.</p>
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

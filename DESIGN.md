@@ -200,11 +200,12 @@ One family, because the artifact carries the personality; a second face would co
 
 ## Layout
 
-A full-bleed stage, `h-dvh`, which never scrolls.
+A full-bleed stage, at least `100dvh` tall. It scrolls only when the screen is too short to hold the shape above the controls, so the shape is never drawn under them.
 - **Wordmark:** top left, inset 20px (32px from 640px up, and safe-area aware).
 - **Caption:** under the wordmark from 768px up. On narrower screens it sits centred under the shape, above the toolbar, so it never crosses the beam.
 - **Toolbar:** centred at the bottom.
-- **Floor line:** 28px above the toolbar, measured from the toolbar's real position. This keeps the pile from ever sitting under the controls, at any size.
+- **Floor line:** 28px above the controls (the toolbar, and on narrow screens the caption too), measured from their real position. This keeps the pile from ever sitting under the controls, at any size.
+- **Least room:** the stage always keeps 128px from the top to the floor. That holds a 90px tree, which still shows its garlands and lights. A shorter screen grows the page and scrolls instead: a small phone held sideways, or 400% zoom. A phone at 640×360 or wider, held sideways, still fits on one screen.
 
 The engine fits each shape to the space between the top and the floor and scales it to the narrower of height and width.
 

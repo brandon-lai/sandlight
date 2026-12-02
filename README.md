@@ -169,7 +169,7 @@ The brief didn't ask for these, so they aren't here:
   - Lights are one warm white, small and evenly scattered, with no colours.
   - The topper is a bulb, not a clip-art star.
 - **What happens when the pour ends?** The spot dims to a resting level and the lights carry the scene. The shape stays until the visitor chooses another or pours again.
-- **What happens on a phone?** The same piece with fewer grains (36,000). The caption sits under the shape, and the toolbar sits in two rows within thumb reach.
+- **What happens on a phone?** The same piece with fewer grains (36,000). The caption sits under the shape, and the toolbar sits in two rows within thumb reach. A phone held sideways keeps everything on one screen down to about 640×330. A screen shorter than that, such as a small phone held sideways or 400% zoom, scrolls instead of drawing the shape under the controls. The stage always keeps 128px above the floor, enough for a 90px tree that still shows its garlands and lights.
 
 ## Measured
 
